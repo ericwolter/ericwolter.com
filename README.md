@@ -39,7 +39,7 @@ Keep the routes `/project/minute-path/` and `/projects/apple-health-export/`. Mi
 
 ## Deploy
 
-Netlify builds this repository's `master` branch with `npm run build` and publishes `dist/`. The checked-in `netlify.toml` owns build configuration. Verify a complete preview before pushing production changes. Normal production releases come from Git; a push to an app repository alone does not publish its website copy.
+Netlify builds this repository's `main` branch with `npm run build` and publishes `dist/`. The checked-in `netlify.toml` owns build configuration. Verify a complete preview before pushing production changes. Normal production releases come from Git; a push to an app repository alone does not publish its website copy.
 
 ## Dependency maintenance
 
