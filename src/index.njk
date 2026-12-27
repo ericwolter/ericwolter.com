@@ -1,227 +1,125 @@
 ---
+bodyClass: home
 ---
 {% extends "layout.njk" %}
-{% block scripts %}
+
+{% block theme %}
+  <meta name="color-scheme" content="light dark">
 {% endblock %}
+
+{% block scripts %}
+  <script type="module" src="/js/fibers.js"></script>
+{% endblock %}
+
+{% block header %}{% endblock %}
+
 {% block content %}
   <main id="content">
     <section id="about">
-      <script>
-        (() => {
-          const hour = new Date().getHours();
-          let label = "Good morning";
-          let iconSrc = "/img/icons/lucide-sun.svg";
-
-          if (hour >= 11 && hour < 17) {
-            label = "Good afternoon";
-            iconSrc = "/img/icons/lucide-sun.svg";
-          } else if (hour >= 17 && hour < 21) {
-            label = "Good evening";
-            iconSrc = "/img/icons/lucide-sunset.svg";
-          } else if (hour >= 21 || hour < 5) {
-            label = "Good night";
-            iconSrc = "/img/icons/lucide-moon.svg";
-          }
-
-          document.write(
-            `<h2 class="greeting">
-              <span class="greeting__text">${label}</span>
-              <img class="greeting__icon" src="${iconSrc}" alt="" aria-hidden="true">
-            </h2>`
-          );
-        })();
-      </script>
-      <noscript>
-        <h2 class="greeting">
-          <span class="greeting__text">Good day</span>
-          <img class="greeting__icon" src="/img/icons/lucide-sun.svg" alt="" aria-hidden="true">
-        </h2>
-      </noscript>
-      <p>Nice to see you, I'm Eric.<br>I develop things in my free time. I really enjoy mobile and web development, and also have an interest in physics simulations.<br>Currently, I work as an data solution architect at Bosch Rexroth.</p>
-    </section>
-    <section id="active-projects" class="projects">
-      <h2>Ongoing projects</h2>
-      <ul class="project-grid">
-        <li>
-          <a class="project" href="https://levelreads.com">
-            <h3>levelreads.com</h3>
-            <p class="project-type">Web Development</p>
-            <p>Generated printable reading level 1 booklets.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/lucide-globe.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://cabin-cinema.ericwolter.com">
-            <h3>Cabin Cinema</h3>
-            <p class="project-type">Web Development</p>
-            <p>Pick what to watch before takeoff with fast presets and title search.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/lucide-globe.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://apple.co/3jPwr72">
-            <h3>Simple Health Export CSV</h3>
-            <p class="project-type">iOS App Store</p>
-            <p>Export your health data into simple to use CSV files.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/app-store.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://www.ericwolter.com/projects/apple-health-export/">
-            <h3>Apple Health XML to CSV converter.</h3>
-            <p class="project-type">Web Development</p>
-            <p>Convert your Apple Health export.xml to CSV format in the browser.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/lucide-globe.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://apple.co/3jQpYsf">
-            <h3>Stromlampe - EDL21 Stromzähler</h3>
-            <p class="project-type">iOS App Store</p>
-            <p>Helfer für moderne Messeinrichtung.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/app-store.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="http://thomas-wolter.de">
-            <h3>thomas-wolter.de</h3>
-            <p class="project-type">Web Development</p>
-            <p>3D Snake Viewer</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/lucide-globe.svg" alt="">
-            </span>
-          </a>
-        </li>
-      </ul>
-    </section>
-    <section id="archived-projects" class="projects">
-      <h2>Archived projects</h2>
-      <ul class="project-grid">
-        <li>
-          <a class="project" href="https://customreliefmaps.com">
-            <h3>customreliefmaps.com</h3>
-            <p class="project-type">Print-on-demand (Coming soon!)</p>
-            <p>Stunning cartography prints based on ray-traced light simulations.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/lucide-globe.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://github.com/ericwolter/gpushortage">
-            <h3>Great GPU Shortage 2020</h3>
-            <p class="project-type">Web Scraping</p>
-            <p>Small visualization of eBay GPU prices</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/github.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://github.com/ericwolter/sunpassy">
-            <h3>sunpassy</h3>
-            <p class="project-type">Progressive Web App</p>
-            <p>Calculate sun direction during train rides.</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/github.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://github.com/ericwolter/rigidfibers">
-            <h3>GPU Simulation of Rigid Fibers</h3>
-            <p class="project-type">Master's Thesis</p>
-            <p>Fiber sedimentation</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/github.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://github.com/ericwolter/photoset-editor">
-            <h3>Photoset Editor</h3>
-            <p class="project-type">Web Development</p>
-            <p>Drag'n'drop photo grid</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/github.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://apple.co/3IlPqjO">
-            <h3>Molicula</h3>
-            <p class="project-type">iOS App Store</p>
-            <p>Logic puzzle game for iOS</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/app-store.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://github.com/ericwolter/position-based-fluids">
-            <h3>Position based Fluids</h3>
-            <p class="project-type">Physics Simulation</p>
-            <p>Realtime GPU water simulation</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/github.svg" alt="">
-            </span>
-          </a>
-        </li>
-        <li>
-          <a class="project" href="https://github.com/ericwolter/physically-based-skinning-of-rigid-bodies">
-            <h3>Physically Based Skinning of Rigid Bodies</h3>
-            <p class="project-type">Bachelor's Thesis</p>
-            <p>Deformable bodies</p>
-            <span class="project-icons">
-              <img class="project-icon project-icon--external" src="/img/icons/lucide-external-link.svg" alt="">
-              <img class="project-icon project-icon--platform" src="/img/icons/github.svg" alt="">
-            </span>
-          </a>
-        </li>
-      </ul>
-    </section>
-    <section id="contact" class="projects contact">
-      <h2>Contact</h2>
-      <div class="contact__grid">
-        <div class="contact__intro">
-          <p>Say hello. I like hearing from people — whether you have a project in mind or just want to connect.</p>
-          <a class="contact__button" href="https://mailhide.io/en/e/bLVMN" onclick="mailhidepopup=window.open('https://mailhide.io/en/e/bLVMN','mailhidepopup','width=580,height=635'); return false;">Contact</a>
+      <div class="intro">
+        <div>
+          <div class="greeting">Good day</div>
+          <script>
+            (() => {
+              const hour = new Date().getHours();
+              const time = hour < 5 || hour >= 21 ? 'night'
+                : hour < 11 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+              document.querySelector('.greeting').textContent = 'Good ' + time;
+            })();
+          </script>
+          <h1>I’m <span>Eric Wolter</span>.</h1>
+          <p>I develop things in my free time.</p>
         </div>
-        <ul class="contact__socials contact__social-list">
-          <li>
-            <a href="https://mailhide.io/en/e/bLVMN" aria-label="Open email via Mailhide (external)" onclick="mailhidepopup=window.open('https://mailhide.io/en/e/bLVMN','mailhidepopup','width=580,height=635'); return false;">Mail</a>
-          </li>
-          <li>
-            <a href="https://github.com/ericwolter" aria-label="Visit my GitHub profile (external)">GitHub</a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/eric-wolter/" aria-label="Visit my LinkedIn profile (external)">LinkedIn</a>
-          </li>
-        </ul>
+        <p>I like making apps, building websites and working on physics simulations.<br>I’m a data solution architect at&nbsp;Bosch&nbsp;Rexroth.</p>
+      </div>
+      <div class="fibers">
+        <img src="/img/rigid-fibers.svg" width="290" height="290" alt="">
+        <button type="button" aria-label="Pause fiber animation" title="Pause fiber animation" hidden>
+          <canvas width="290" height="290" aria-hidden="true"></canvas>
+        </button>
       </div>
     </section>
+
+    <section id="active-projects">
+      <h2>Ongoing projects</h2>
+      <ul>
+        <li>
+          <a href="https://levelreads.com">levelreads.com</a>
+          <p>Print booklets for early readers.</p>
+        </li>
+        <li>
+          <a href="https://cabin-cinema.ericwolter.com">Cabin Cinema</a>
+          <p>Pick what to watch before takeoff.</p>
+        </li>
+        <li>
+          <a href="https://apple.co/3jPwr72">Simple Health Export CSV</a>
+          <p>Export health data to CSV on iOS.</p>
+        </li>
+        <li>
+          <a href="https://www.ericwolter.com/projects/apple-health-export/">Apple Health XML to CSV converter</a>
+          <p>Convert export.xml in your browser.</p>
+        </li>
+        <li lang="de">
+          <a href="https://apple.co/3jQpYsf">Stromlampe - EDL21 Stromzähler</a>
+          <p>Helfer für moderne Messeinrichtung.</p>
+        </li>
+        <li>
+          <a href="http://thomas-wolter.de">thomas-wolter.de</a>
+          <p>3D Snake Viewer.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="archived-projects">
+      <h2>Archived projects</h2>
+      <ul>
+        <li>
+          <a href="https://customreliefmaps.com">customreliefmaps.com</a>
+          <p>Relief maps made with ray tracing.</p>
+        </li>
+        <li>
+          <a href="https://github.com/ericwolter/gpushortage">Great GPU Shortage 2020</a>
+          <p>A look at GPU prices on eBay.</p>
+        </li>
+        <li>
+          <a href="https://github.com/ericwolter/sunpassy">sunpassy</a>
+          <p>Find the sunny side of a train.</p>
+        </li>
+        <li>
+          <a id="rigid-fibers" href="https://github.com/ericwolter/rigidfibers">GPU Simulation of Rigid Fibers</a>
+          <p>Fiber sedimentation.</p>
+        </li>
+        <li>
+          <a href="https://github.com/ericwolter/photoset-editor">Photoset Editor</a>
+          <p>A drag-and-drop photo grid.</p>
+        </li>
+        <li>
+          <a href="https://apple.co/3IlPqjO">Molicula</a>
+          <p>A logic puzzle for iOS.</p>
+        </li>
+        <li>
+          <a href="https://github.com/ericwolter/position-based-fluids">Position based Fluids</a>
+          <p>Real-time water simulation on the GPU.</p>
+        </li>
+        <li>
+          <a href="https://github.com/ericwolter/physically-based-skinning-of-rigid-bodies">Physically Based Skinning of Rigid Bodies</a>
+          <p>Deformable bodies.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Say hello. I like hearing from people.</p>
+      <ul>
+        <li><a href="https://mailhide.io/en/e/bLVMN" target="_blank" rel="noopener">Mail</a></li>
+        <li><a href="https://github.com/ericwolter">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/eric-wolter/">LinkedIn</a></li>
+      </ul>
+    </section>
   </main>
+{% endblock %}
+
+{% block footer %}
+  <footer>© 2027 Eric Wolter. Made with love in Lohr am Main, DE.</footer>
 {% endblock %}

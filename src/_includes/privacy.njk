@@ -7,8 +7,12 @@
     <title>{{ title }}</title>
     <style>
     body {
+      width: calc(100% - 2rem);
       max-width: 600px;
       margin: 0 auto;
+    }
+    header {
+      padding-top: 1rem;
     }
     a {
       text-decoration: underline;
@@ -16,6 +20,7 @@
     </style>
   </head>
   <body>
+    <header><a class="home-link" href="/">Eric Wolter</a></header>
     {{ content | safe }}
   </body>
 </html>

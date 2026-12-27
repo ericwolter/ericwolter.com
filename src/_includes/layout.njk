@@ -7,14 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{{ safeDescription }}">
     <title>{{ safeTitle }}</title>
+    {% block theme %}<script src="/js/theme.js" defer></script>{% endblock %}
     <link rel="stylesheet" href="/css/style.css">
     {% block scripts %}{% endblock %}
   </head>
-  <body>
+  <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
     {% block header %}
-      <header>
+      <header class="site-header">
         <nav aria-label="Main navigation" id="main-nav">
-          <h1>Eric Wolter</h1>
+          <a class="home-link" href="/">Eric Wolter</a>
           <ul>
             <li class="theme-switcher" aria-label="Theme">
               <button type="button" class="theme-button" data-theme="light" aria-label="Light theme" aria-pressed="false" data-active="false">
@@ -33,10 +34,9 @@
     {% endblock %}
     {% block content %}{% endblock %}
     {% block footer %}
-      <footer>
+      <footer class="site-footer">
         <p>&copy; 2026 Eric Wolter. Made with love in Lohr am Main, DE.</p>
       </footer>
     {% endblock %}
-    <script src="/js/theme.js"></script>
   </body>
 </html>

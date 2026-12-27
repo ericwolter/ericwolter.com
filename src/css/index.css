@@ -147,11 +147,9 @@ body {
   color: var(--foreground);
 }
 
-header {
-  position: fixed;
+.site-header {
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   z-index: 50;
   padding: 1rem;
   background: color-mix(in srgb, var(--background) 80%, transparent);
@@ -173,9 +171,20 @@ header {
   }
 }
 
-#main-nav h1 {
+.home-link {
+  display: inline-block;
+  padding-block: 0.5rem;
+  margin-block: -0.5rem;
+  color: inherit;
   font-size: 1rem;
-  margin: 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-link:hover,
+.home-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 #main-nav ul {
@@ -219,197 +228,252 @@ header {
   color: var(--card-foreground);
 }
 
-#content {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 18vh 1rem;
-}
-
-#about {
-  max-width: 48rem;
-}
-
-#about h2 {
-  color: var(--muted-foreground);
-  font-size: 1rem;
-  line-height: 1.5;
-  font-weight: normal;
-  border: 0;
-  margin: 0;
-  margin-bottom: 0.5rem;
-}
-
-.greeting {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.greeting__icon {
-  width: 1rem;
-  height: 1rem;
-  filter: var(--icon-filter);
-}
-
-#about p {
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.625;
-  font-weight: normal;
-}
-
-.projects h2 {
-  font-size: 1.25rem;
-  margin-top: 4rem;
-  margin-bottom: 1rem;
-
-  padding-bottom: 1rem;
-
-  border-bottom: 1px solid var(--border);
-
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.projects ul {
-  margin-top: 2rem;
-}
-
-.project-grid {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 40rem) {
-  .project-grid {
-    grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
-  }
-}
-
-.project-grid li {
-  border: 0;
-  margin: 0;
-  padding: 0;
-  background-color: transparent;
-}
-
-.project {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  color: var(--foreground);
-  text-decoration: none;
-  box-shadow:
-    0 1px 0 oklch(0 0 0 / 6%),
-    0 12px 24px oklch(0 0 0 / 8%);
-}
-
-.project h3 {
-  margin: 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.project p {
-  margin: 0;
-}
-
-.project p:not(.project-type) {
-  color: var(--muted-foreground);
-  line-height: 1.5;
-  min-height: 3rem;
-}
-
-.project-type {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-
-.project-icons {
-  margin-top: auto;
-  align-self: flex-end;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-}
-
-.project-icon {
-  width: 18px;
-  height: 18px;
-  filter: var(--icon-filter);
-  opacity: 0.75;
-}
-
-.contact ul {
-  margin: 0;
-  padding: 0;
-}
-
-.contact__grid {
-  margin-top: 2rem;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-.contact__intro p {
-  margin: 0 0 1.5rem;
-  font-size: 1.5rem;
-  line-height: 1.5;
-}
-
-.contact__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--foreground);
-  color: var(--background);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.contact__socials {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.contact__socials a {
-  color: var(--muted-foreground);
-  text-decoration: none;
-  line-height: 2;
-  font-weight: 500;
-}
-
-@media (min-width: 40rem) {
-  .contact__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-footer {
+.site-footer {
   max-width: 80rem;
   margin: 0 auto;
   padding: 2rem 1rem;
   font-size: 0.6rem;
   color: var(--muted-foreground);
+}
+
+/* Homepage */
+.home {
+  --section-gap: clamp(5.5rem, 11vw, 10rem);
+  --intro-size: clamp(1.1875rem, 1.7vw, 1.5rem);
+  --paper: light-dark(#fff, #101112);
+  --ink: light-dark(#101114, #f8f8fa);
+  --secondary: light-dark(#303035, #dedee2);
+  --aqua: #85ced1;
+  --link-line: light-dark(#56b4b8, var(--aqua));
+  color-scheme: light dark;
+  margin: 0 auto;
+  width: min(66rem, 87%);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
+  -webkit-font-smoothing: antialiased;
+  padding-block: min(var(--section-gap), 18svh) clamp(3rem, 5vw, 5rem);
+}
+
+.home :is(h1, h2, p, ul) {
+  margin: 0;
+}
+
+.home h2 {
+  font-size: 1em;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.home ul {
+  padding: 0;
+  list-style: none;
+}
+
+.home a {
+  margin-inline: -0.625rem;
+  padding-inline: 0.625rem;
+  color: inherit;
+  text-decoration-color: var(--link-line);
+  text-decoration-thickness: 0.115em;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: none;
+  transition: text-decoration-color 120ms;
+}
+
+.home a:hover,
+.home a:target {
+  text-decoration-color: currentColor;
+}
+
+.home ::selection {
+  color: #101114;
+  background-color: var(--aqua);
+}
+
+.home :focus-visible {
+  outline: 2px solid light-dark(#2c888f, var(--aqua));
+  outline-offset: 5px;
+}
+
+/* Keep the outline inside the link's padded target, clear of the description. */
+.home a:focus-visible {
+  outline-offset: -0.375rem;
+}
+
+.home section + section {
+  margin-top: var(--section-gap);
+}
+
+#about {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 33%;
+  column-gap: clamp(1rem, 3vw, 2rem);
+}
+
+#about .greeting {
+  margin-bottom: 1rem;
+  color: var(--secondary);
+}
+
+.fibers {
+  grid-area: 1 / 2;
+  justify-self: center;
+  /* Cap the diameter at the height of the five lines of copy and greeting. */
+  width: min(100%, calc(10.25 * var(--intro-size)));
+  aspect-ratio: 1;
+}
+
+.fibers img:not([hidden]),
+.fibers button:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fibers button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Leave room for the longest fibers as they turn toward the edge. */
+.fibers canvas {
+  position: absolute;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+}
+
+.intro h1,
+.intro p,
+#contact p {
+  font-size: var(--intro-size);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.intro h1 span {
+  font-weight: 500;
+}
+
+.intro p {
+  max-width: 21em;
+  text-wrap: balance;
+}
+
+.intro > p {
+  margin-top: 1.1em;
+}
+
+@media (width < 30rem) {
+  #about {
+    --intro-size: clamp(1.125rem, 5vw, 1.1875rem);
+  }
+
+  .intro {
+    display: contents;
+  }
+
+  .intro > p {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+.home section > ul {
+  margin-top: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+#active-projects ul,
+#archived-projects ul {
+  display: grid;
+  gap: clamp(1.125rem, 4vw, 3.5rem) 2rem;
+}
+
+#active-projects ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+#active-projects a,
+#archived-projects a {
+  display: inline-block;
+  padding-block: 0.55rem;
+  margin-block: -0.55rem;
+}
+
+#active-projects a {
+  font-size: 1.1em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.home li p {
+  margin-top: 0.3rem;
+  color: var(--secondary);
+  font-size: clamp(1rem, 1.16vw, 1.0625rem);
+}
+
+#archived-projects ul {
+  row-gap: clamp(1.125rem, 1.5vw, 1.5rem);
+}
+
+#archived-projects a {
+  font-weight: 500;
+  justify-self: start;
+  letter-spacing: -0.01em;
+}
+
+#rigid-fibers {
+  scroll-margin-top: 35vh;
+}
+
+#contact p {
+  margin-top: 1.25rem;
+}
+
+#contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  margin-top: 0.5rem;
+}
+
+#contact a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-weight: 500;
+}
+
+.home footer {
+  margin-top: clamp(4rem, 7vw, 7rem);
+  font-size: clamp(0.8125rem, 1vw, 0.9375rem);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: var(--secondary);
+}
+
+@media (min-width: 48rem) {
+  #archived-projects li {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    gap: 2rem;
+    align-items: baseline;
+  }
+
+  #archived-projects li p {
+    margin-top: 0;
+  }
+
+  #archived-projects a {
+    font-weight: 400;
+  }
 }
